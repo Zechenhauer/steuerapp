@@ -32,8 +32,6 @@
       --purple-soft: rgba(168, 85, 247, 0.18);
       --pink: #ec4899;
       --pink-soft: rgba(236, 72, 153, 0.18);
-      --teal: #14b8a6;
-      --teal-soft: rgba(20, 184, 166, 0.18);
     }
 
     * {
@@ -432,7 +430,7 @@
       background: linear-gradient(145deg, var(--card-2) 0%, var(--card) 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       text-decoration: none;
       color: var(--text);
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
@@ -456,27 +454,30 @@
       min-width: 0;
     }
 
-    .app-emoji {
-      width: 36px;
-      height: 36px;
+    .app-logo-box {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
+      background: #ffffff;
+      padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
       flex-shrink: 0;
-      border: 1px solid transparent;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
-    /* Farbige Icon-Varianten */
-    .tone-red { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.4); }
-    .tone-blue { background: var(--blue-soft); border-color: rgba(56, 189, 248, 0.4); }
-    .tone-green { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.4); }
-    .tone-gold { background: var(--gold-soft); border-color: rgba(234, 179, 8, 0.45); }
-    .tone-purple { background: var(--purple-soft); border-color: rgba(168, 85, 247, 0.45); }
-    .tone-orange { background: var(--orange-soft); border-color: rgba(249, 115, 22, 0.45); }
-    .tone-teal { background: var(--teal-soft); border-color: rgba(20, 184, 166, 0.45); }
-    .tone-pink { background: var(--pink-soft); border-color: rgba(236, 72, 153, 0.45); }
+    .app-logo-box.dark-box {
+      background: linear-gradient(145deg, #27200c, #121826);
+      border: 1px solid rgba(234, 179, 8, 0.5);
+    }
+
+    .app-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
     .app-title {
       font-size: 14.5px;
@@ -690,7 +691,7 @@
     <!-- BEREICH 2: SPORT APPS -->
     <div class="section-title">
       <span>Meine Sport-Apps</span>
-      <span class="sub">12 Apps</span>
+      <span class="sub" id="appsCountText">12 Apps</span>
     </div>
 
     <div class="stack" id="appsList"></div>
@@ -725,19 +726,21 @@
       }
     };
 
+    const PLAN_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="4" fill="#eab308" fill-opacity="0.22" stroke="#fde047" stroke-width="1.8"/><path d="M3 9.5h18" stroke="#fde047" stroke-width="1.8"/><path d="M8 2.5v3.5M16 2.5v3.5" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="13.5" r="1.3" fill="#fde047"/><circle cx="12" cy="13.5" r="1.3" fill="#fde047"/><circle cx="16" cy="13.5" r="1.3" fill="#fde047"/><circle cx="8" cy="17" r="1.3" fill="#4ade80"/><circle cx="12" cy="17" r="1.3" fill="#38bdf8"/></svg>`;
+
     const APPS = [
-      { title: "1. Bundesliga Api", url: "https://zechenhauer.github.io/1.bundesliga/", icon: "⚽", tone: "tone-red", badge: "API", badgeClass: "badge-api" },
-      { title: "2. Bundesliga Api", url: "https://zechenhauer.github.io/2.bundesliga/", icon: "⚽", tone: "tone-blue", badge: "API", badgeClass: "badge-api" },
-      { title: "3. Liga Api", url: "https://zechenhauer.github.io/3.liga/", icon: "⚽", tone: "tone-green", badge: "API", badgeClass: "badge-api" },
-      { title: "1. Bundesliga Hybrid", url: "https://zechenhauer.github.io/1.buli_hybrid/", icon: "⚡", tone: "tone-gold", badge: "HYBRID", badgeClass: "badge-hybrid" },
-      { title: "Championsliga Api", url: "https://zechenhauer.github.io/championliga26-27/", icon: "🏆", tone: "tone-purple", badge: "API", badgeClass: "badge-cl" },
-      { title: "Championsliga Hybrid", url: "https://zechenhauer.github.io/Champions_League_hybrid/", icon: "🏆", tone: "tone-gold", badge: "HYBRID", badgeClass: "badge-hybrid" },
-      { title: "UEFA Europa League Api", url: "https://zechenhauer.github.io/api_europa_league/", icon: "🟠", tone: "tone-orange", badge: "API", badgeClass: "badge-nba" },
-      { title: "UEFA Conference League Api", url: "https://zechenhauer.github.io/UEFA-Conference-League/", icon: "🟢", tone: "tone-teal", badge: "API", badgeClass: "badge-api" },
-      { title: "Frauen-Bundesliga Api", url: "https://zechenhauer.github.io/buli-frauen/", icon: "⚽", tone: "tone-pink", badge: "API", badgeClass: "badge-pink" },
-      { title: "Regionalliga West", url: "https://zechenhauer.github.io/regionalliga_west/", icon: "🏟️", tone: "tone-blue", badge: "LIGA", badgeClass: "badge-plan" },
-      { title: "NBA LIVE", url: "https://zechenhauer.github.io/nba26_27/", icon: "🏀", tone: "tone-orange", badge: "NBA", badgeClass: "badge-nba" },
-      { title: "7-Tage-Vorschau", url: "https://zechenhauer.github.io/spielplan-woche/", icon: "📅", tone: "tone-gold", badge: "PLAN", badgeClass: "badge-hybrid" }
+      { title: "1. Bundesliga Api", url: "https://zechenhauer.github.io/1.bundesliga/", logo: "https://media.api-sports.io/football/leagues/78.png", badge: "API", badgeClass: "badge-api" },
+      { title: "2. Bundesliga Api", url: "https://zechenhauer.github.io/2.bundesliga/", logo: "https://media.api-sports.io/football/leagues/79.png", badge: "API", badgeClass: "badge-api" },
+      { title: "3. Liga Api", url: "https://zechenhauer.github.io/3.liga/", logo: "https://media.api-sports.io/football/leagues/80.png", badge: "API", badgeClass: "badge-api" },
+      { title: "1. Bundesliga Hybrid", url: "https://zechenhauer.github.io/1.buli_hybrid/", logo: "https://media.api-sports.io/football/leagues/78.png", badge: "HYBRID", badgeClass: "badge-hybrid" },
+      { title: "Championsliga Api", url: "https://zechenhauer.github.io/championliga26-27/", logo: "https://media.api-sports.io/football/leagues/2.png", badge: "API", badgeClass: "badge-cl" },
+      { title: "Championsliga Hybrid", url: "https://zechenhauer.github.io/Champions_League_hybrid/", logo: "https://media.api-sports.io/football/leagues/2.png", badge: "HYBRID", badgeClass: "badge-hybrid" },
+      { title: "UEFA Europa League Api", url: "https://zechenhauer.github.io/api_europa_league/", logo: "https://media.api-sports.io/football/leagues/3.png", badge: "API", badgeClass: "badge-nba" },
+      { title: "UEFA Conference League Api", url: "https://zechenhauer.github.io/UEFA-Conference-League/", logo: "https://media.api-sports.io/football/leagues/848.png", badge: "API", badgeClass: "badge-api" },
+      { title: "Frauen-Bundesliga Api", url: "https://zechenhauer.github.io/buli-frauen/", logo: "https://media.api-sports.io/football/leagues/82.png", badge: "API", badgeClass: "badge-pink" },
+      { title: "Regionalliga West", url: "https://zechenhauer.github.io/regionalliga_west/", logo: "https://media.api-sports.io/football/leagues/86.png", badge: "LIGA", badgeClass: "badge-plan" },
+      { title: "NBA LIVE", url: "https://zechenhauer.github.io/nba26_27/", logo: "https://media.api-sports.io/basketball/leagues/12.png", badge: "NBA", badgeClass: "badge-nba" },
+      { title: "7-Tage-Vorschau", url: "https://zechenhauer.github.io/spielplan-woche/", svg: PLAN_SVG, badge: "PLAN", badgeClass: "badge-hybrid" }
     ];
 
     function renderCurrentDate() {
@@ -790,12 +793,17 @@
 
     function renderApps() {
       const container = document.getElementById("appsList");
+      document.getElementById("appsCountText").textContent = `${APPS.length} Apps`;
       container.innerHTML = APPS.map(app => {
         const shortUrl = app.url.replace("https://", "").replace(/\/$/, "");
+        const iconHtml = app.svg
+          ? `<div class="app-logo-box dark-box">${app.svg}</div>`
+          : `<div class="app-logo-box"><img src="${app.logo}" alt="${app.title}" loading="lazy" /></div>`;
+
         return `
           <a class="app-link" href="${app.url}" target="_blank" rel="noopener noreferrer">
             <div class="app-left">
-              <div class="app-emoji ${app.tone}">${app.icon}</div>
+              ${iconHtml}
               <div style="min-width:0;">
                 <div class="app-title">${app.title}</div>
                 <div class="app-url">${shortUrl}</div>
