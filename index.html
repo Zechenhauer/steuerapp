@@ -665,6 +665,28 @@
         </div>
       </div>
 
+      <!-- 2. Bundesliga -->
+      <div class="cron-card" id="card-bl2">
+        <div class="cron-top">
+          <div class="cron-info">
+            <img class="league-icon" src="https://media.api-sports.io/football/leagues/79.png" alt="2. Bundesliga" />
+            <div>
+              <div class="cron-name">2. Bundesliga Live-Push</div>
+              <div class="cron-meta" id="meta-bl2">Worker: bl2-live-push · Job-ID: 9006571</div>
+            </div>
+          </div>
+          <div class="status-pill" id="pill-bl2">
+            <span class="dot"></span>
+            <span id="status-text-bl2">Prüfe…</span>
+          </div>
+        </div>
+        <div class="cron-actions">
+          <button class="btn btn-start" id="start-bl2" onclick="controlJob('bl2', 'start')" disabled>▶ Starten</button>
+          <button class="btn btn-stop" id="stop-bl2" onclick="controlJob('bl2', 'stop')" disabled>⏹ Stoppen</button>
+          <button class="btn btn-test" id="test-bl2" onclick="sendTestPush('bl2')">📲 Test</button>
+        </div>
+      </div>
+
       <!-- 3. Liga -->
       <div class="cron-card" id="card-liga3">
         <div class="cron-top">
@@ -714,6 +736,14 @@
         baseUrl: "https://bl1-live-push.jelenbreaker.workers.dev",
         matchKey: "bl1",
         jobId: null,
+        enabled: null
+      },
+      bl2: {
+        key: "bl2",
+        label: "2. Bundesliga",
+        baseUrl: "https://bl2-live-push.jelenbreaker.workers.dev",
+        matchKey: "bl2",
+        jobId: 9006571,
         enabled: null
       },
       liga3: {
@@ -887,7 +917,7 @@
           throw new Error(data.details || data.error || `HTTP ${res.status}`);
         }
 
-        const matchedId = data.matchedJobIds?.[w.matchKey] || null;
+        const matchedId = data.matchedJobIds?.[w.matchKey] || w.jobId || null;
         w.jobId = matchedId;
 
         if (matchedId && Array.isArray(data.jobs)) {
@@ -912,6 +942,8 @@
       renderCurrentDate();
       await loadApiFootballQuota();
       await loadSingleStatus("bl1", fresh);
+      await new Promise(r => setTimeout(r, 400));
+      await loadSingleStatus("bl2", fresh);
       await new Promise(r => setTimeout(r, 400));
       await loadSingleStatus("liga3", fresh);
 
